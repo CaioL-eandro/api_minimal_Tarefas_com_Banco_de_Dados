@@ -52,7 +52,7 @@ app.MapGet("/tarefas/{id:int}", async (int id,AppDbContext context) =>
 
     if(tarefa is null)
     {
-        return Results.NotFound("Não existe uma tarefa com esse id");
+        return Results.NotFound("Não existe uma tarefa com esse id.");
     }
     return Results.Ok(tarefa);
 });
@@ -76,24 +76,24 @@ app.MapPut("/tarefas/{id:int}",async (int id,UpdateTarefaRequest req,AppDbContex
     var tarefa = await context.Tarefas.FindAsync(id);
    if(tarefa is null)
     {
-        return Results.NotFound("Não existe uma tarefa com esse id");
+        return Results.NotFound("Não existe uma tarefa com esse id.");
     }
    if(string.IsNullOrWhiteSpace(req.Titulo))
     {
-        return Results.BadRequest("O titulo da tarefa não pode estar vazio");
+        return Results.BadRequest("O titulo da tarefa não pode estar vazio.");
     }
    if (string.IsNullOrWhiteSpace(req.Descricao))
     {
-        return Results.BadRequest("A descrição da tarefa não pode estar vazia");
+        return Results.BadRequest("A descrição da tarefa não pode estar vazia.");
     }
    if(string.IsNullOrWhiteSpace(req.Prioridade))
     {
-        return Results.BadRequest("A prioridade da tarefa não pode estar vazia");
+       return Results.BadRequest("A prioridade da tarefa não pode estar vazia.");
     } 
     var reqPrioridade = req.Prioridade.ToLower();
-   if(reqPrioridade !="baixa"&& reqPrioridade != "media"&& reqPrioridade !="alta")
+   if(reqPrioridade !="baixa"&& reqPrioridade != "media" && reqPrioridade !="alta")
     {
-        return Results.BadRequest("Opção invalida!Escolha entre baixa, media, alta");
+       return Results.BadRequest("Opção inválida!Escolha entre baixa, media, alta.");
     }
     tarefa.Titulo= req.Titulo;
     tarefa.Descricao= req.Descricao;
@@ -112,7 +112,7 @@ app.MapDelete("/tarefas/{id:int}",async (int id,AppDbContext context)=>
     var deletarTarefa = await context.Tarefas.FindAsync(id);
     if(deletarTarefa is null)
     {
-        return Results.NotFound("Não existe uma tarefa com esse id");
+        return Results.NotFound("Não existe uma tarefa com esse id.");
     }
     context.Remove(deletarTarefa);
     await context.SaveChangesAsync();
@@ -131,14 +131,3 @@ public class Tarefa
 public record CreateTarefaRequest( string Titulo, string Descricao,string Prioridade);
 public record UpdateTarefaRequest( string Titulo, string Descricao, string Prioridade, bool Concluida);
 
-/*Próximo passo natural
-
-Agora que o POST /tarefa está pronto, o “pacote CRUD júnior” pede:
-
-GET /tarefas → listar todas
-
-GET /tarefas/{id} → buscar uma tarefa específica
-
-PUT /tarefas/{id} → atualizar
-
-DELETE /tarefas/{id} → remover*/
